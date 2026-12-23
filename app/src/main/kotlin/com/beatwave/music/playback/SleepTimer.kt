@@ -37,14 +37,12 @@ class SleepTimer(
             triggerTime = -1L
         } else {
             pauseWhenSongEnd = false
-            val safeMinutes = minute.coerceIn(1, 1440)
-            triggerTime = System.currentTimeMillis() + safeMinutes.minutes.inWholeMilliseconds
+            triggerTime = System.currentTimeMillis() + minute.minutes.inWholeMilliseconds
             sleepTimerJob =
                 scope.launch {
-                    delay(safeMinutes.minutes)
+                    delay(minute.minutes)
                     player.pause()
                     triggerTime = -1L
-                    sleepTimerJob = null
                 }
         }
     }

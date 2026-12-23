@@ -55,7 +55,6 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
-import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.windowInsetsTopHeight
 import androidx.compose.foundation.layout.statusBars
@@ -84,7 +83,6 @@ import androidx.compose.material3.IconButtonDefaults
 import androidx.compose.material3.LocalContentColor
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedIconButton
-import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.ProvideTextStyle
 import androidx.compose.runtime.produceState
 import androidx.compose.material3.Slider
@@ -968,7 +966,6 @@ fun BottomSheetPlayer(
     var sleepTimerValue by remember {
         mutableFloatStateOf(30f)
     }
-    val sleepTimerPresets = listOf(15, 30, 45, 60, 90)
     if (showSleepTimerDialog) {
         AlertDialog(
             properties = DialogProperties(usePlatformDefaultWidth = false),
@@ -1015,42 +1012,13 @@ fun BottomSheetPlayer(
                         steps = (120 - 5) / 5 - 1,
                     )
 
-                    FlowRow(
-                        modifier = Modifier.fillMaxWidth(),
-                        horizontalArrangement = Arrangement.spacedBy(8.dp, Alignment.CenterHorizontally),
-                        verticalArrangement = Arrangement.spacedBy(8.dp),
+                    OutlinedIconButton(
+                        onClick = {
+                            showSleepTimerDialog = false
+                            playerConnection.service.sleepTimer.start(-1)
+                        },
                     ) {
-                        sleepTimerPresets.forEach { preset ->
-                            OutlinedButton(
-                                onClick = { sleepTimerValue = preset.toFloat() }
-                            ) {
-                                Text(
-                                    text = pluralStringResource(
-                                        R.plurals.minute_short,
-                                        preset,
-                                        preset
-                                    )
-                                )
-                            }
-                        }
-                        OutlinedIconButton(
-                            onClick = {
-                                showSleepTimerDialog = false
-                                playerConnection.service.sleepTimer.start(-1)
-                            },
-                        ) {
-                            Text(stringResource(R.string.end_of_song))
-                        }
-                        if (sleepTimerEnabled) {
-                            OutlinedButton(
-                                onClick = {
-                                    showSleepTimerDialog = false
-                                    playerConnection.service.sleepTimer.clear()
-                                }
-                            ) {
-                                Text(stringResource(R.string.cancel_sleep_timer))
-                            }
-                        }
+                        Text(stringResource(R.string.end_of_song))
                     }
                 }
             },
